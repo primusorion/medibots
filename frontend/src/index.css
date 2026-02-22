@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background-color: #0b0e14; color: #e2e8f0; font-feature-settings: "cv02","cv03","cv04","cv11"; }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2e333d; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4a5166; }
+}
+
+/* ── Dot grid background ────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, #1e2330 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@layer components {
+
+  /* ── Base card ─────────────────────────────────────────── */
+  .card {
+    @apply relative bg-surface-800 border border-line rounded-xl overflow-hidden;
+  }
+  /* top shimmer line on every card */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+    pointer-events: none;
+  }
+  .glass-card { @apply card; }
+  .card-padded { @apply card p-5; }
+
+  /* ── Stat / hero cards ─────────────────────────────────── */
+  .stat-card {
+    @apply card transition-all duration-300 cursor-default;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.07);
+  }
+
+  /* ── Metric card (legacy compat) ───────────────────────── */
+  .metric-card        { @apply card p-5; }
+  .metric-card-warn   { @apply card p-5; }
+  .metric-card-danger { @apply card p-5; }
+  .metric-card-info   { @apply card p-5; }
+
+  /* ── Glow card — accent ring ───────────────────────────── */
+  .glow-card {
+    @apply card;
+    box-shadow: 0 0 0 1px rgba(16,185,129,0.15), 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .glow-card::before {
+    background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent) !important;
+  }
+
+  /* ── Typography ────────────────────────────────────────── */
+  .stat-number { @apply text-4xl font-black text-white tracking-tight leading-none; }
+  .stat-label  { @apply text-[11px] text-slate-500 font-semibold uppercase tracking-widest; }
+  .page-title  { @apply text-2xl font-black text-white tracking-tight; }
+  .page-subtitle { @apply text-sm text-slate-500; }
+  .section-title { @apply text-[11px] font-bold text-slate-500 uppercase tracking-widest; }
+  .section-subtitle { @apply text-xs text-slate-500 mt-0.5; }
+  .gradient-text {
+    background: linear-gradient(135deg, #34d399, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Badges ────────────────────────────────────────────── */
+  .badge         { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border; }
+  .badge-success { @apply badge bg-emerald-500/10 text-emerald-400 border-emerald-500/20; }
+  .badge-danger  { @apply badge bg-rose-500/10    text-rose-400    border-rose-500/20; }
+  .badge-warning { @apply badge bg-amber-500/10   text-amber-400   border-amber-500/20; }
+  .badge-info    { @apply badge bg-sky-500/10      text-sky-400     border-sky-500/20; }
+  .badge-neutral { @apply badge bg-slate-500/10   text-slate-400   border-slate-500/20; }
+  .badge-purple  { @apply badge bg-violet-500/10  text-violet-400  border-violet-500/20; }
+
+  /* LIVE animated pill */
+  .badge-live {
+    @apply inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: #34d399;
+  }
+
+  /* Trend chips */
+  .trend-up   { @apply inline-flex items-center gap-0.5 text-emerald-400 text-[11px] font-semibold; }
+  .trend-down { @apply inline-flex items-center gap-0.5 text-rose-400    text-[11px] font-semibold; }
+
+  /* ── Buttons ────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-lg transition-all duration-200 active:scale-95;
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 2px 12px rgba(5,150,105,0.35);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 4px 20px rgba(5,150,105,0.55);
+    filter: brightness(1.06);
+  }
+  .btn-secondary { @apply inline-flex items-center gap-2 px-4 py-2 bg-surface-700 hover:bg-surface-600 text-slate-200 text-sm font-medium rounded-lg border border-line transition-all duration-200 active:scale-95; }
+  .btn-ghost     { @apply inline-flex items-center gap-2 px-3 py-1.5 text-slate-400 hover:text-white text-sm font-medium rounded-lg hover:bg-surface-700 transition-colors; }
+  .btn-danger    { @apply inline-flex items-center gap-2 px-4 py-2 bg-rose-600/10 hover:bg-rose-600/20 text-rose-400 text-sm font-medium rounded-lg border border-rose-500/20 transition-all; }
+
+  /* ── Inputs ─────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-3 py-2.5 bg-surface-900 border border-line rounded-lg text-sm text-white placeholder-slate-600 transition-all duration-200;
+    outline: none;
+  }
+  .input-field:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.12);
+  }
+  .form-label { @apply block text-[11px] text-slate-500 font-semibold mb-1.5 uppercase tracking-widest; }
+
+  /* ── Tables ─────────────────────────────────────────────── */
+  .data-table { @apply w-full border-collapse text-sm; }
+  .data-table thead tr { @apply border-b border-line; }
+  .data-table thead th { @apply text-left text-[11px] text-slate-500 font-bold uppercase tracking-widest py-3 px-4; }
+  .data-table tbody tr { @apply border-b border-line/40 hover:bg-surface-700/60 transition-colors cursor-pointer; }
+  .data-table tbody td { @apply py-3 px-4 text-slate-300; }
+
+  /* ── Sidebar nav ────────────────────────────────────────── */
+  .sidebar-link        { @apply flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-white hover:bg-surface-700 transition-all text-sm font-medium; }
+  .sidebar-link-active { @apply flex items-center gap-3 px-3 py-2 rounded-lg text-brand-400 bg-brand-500/10 text-sm font-semibold; }
+
+  /* ── Misc ────────────────────────────────────────────────── */
+  .table-row { @apply border-b border-line/50 hover:bg-surface-700/40 transition-colors; }
+  .divider   { @apply border-t border-line; }
+}
+
+/* ── Recharts overrides ─────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: rgba(255,255,255,0.03); }
+.recharts-tooltip-wrapper  { outline: none; }
+.recharts-tooltip-cursor   { fill: rgba(255,255,255,0.025); }
+.recharts-default-tooltip  {
+  background: #111318 !important;
+  border: 1px solid #2a2d35 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+  font-size: 12px !important;
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  animation: shimmer 2.5s infinite;
+}

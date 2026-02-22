@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mediflow-frontend
+  namespace: mediflow
+  labels:
+    app: mediflow-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: mediflow-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

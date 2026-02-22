@@ -1,0 +1,22 @@
+# ── Stage 1: Build ───────────────────────────────────────────────────────────
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --silent
+COPY . .
+# In k8s, nginx proxies /api → backend, so default /api/v1 works as-is.
+# Override VITE_API_URL only if your backend is on a different domain.
+ARG VITE_API_URL=/api/v1
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+# ── Stage 2: Serve with nginx ─────────────────────────────────────────────────
+FROM nginx:1.27-alpine AS runner
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# nginx config: serve SPA, proxy /api to backend
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+HEALTHCHECK --interval=15s --timeout=3s CMD wget -qO- http://localhost/ || exit 1
+CMD ["nginx", "-g", "daemon off;"]
